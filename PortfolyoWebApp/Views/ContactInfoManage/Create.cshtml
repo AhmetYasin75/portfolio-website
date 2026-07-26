@@ -1,0 +1,39 @@
+﻿@model PortfolyoWebApp.Data.Entities.ContactInfo
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>İletişim Bilgisi Ekle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#101415] text-[#e0e3e5] p-8" style="font-family:sans-serif;">
+    <div class="max-w-2xl mx-auto">
+        <h1 class="text-2xl font-bold mb-6">İletişim Bilgisi Ekle</h1>
+        <form asp-controller="ContactInfoManage" asp-action="Create" method="post" class="flex flex-col gap-4">
+            <div>
+                <label class="text-xs font-semibold text-[#c0c1ff] uppercase">Email</label>
+                <input asp-for="Email" required class="w-full mt-1 bg-[#0b0f10] border border-white/10 rounded-lg px-4 py-3 text-[#e0e3e5]" />
+            </div>
+            <div>
+                <label class="text-xs font-semibold text-[#c0c1ff] uppercase">Adres</label>
+                <input asp-for="Address" required class="w-full mt-1 bg-[#0b0f10] border border-white/10 rounded-lg px-4 py-3 text-[#e0e3e5]" />
+            </div>
+            <div>
+                <label class="text-xs font-semibold text-[#c0c1ff] uppercase">LinkedIn URL</label>
+                <input asp-for="LinkedinUrl" required class="w-full mt-1 bg-[#0b0f10] border border-white/10 rounded-lg px-4 py-3 text-[#e0e3e5]" />
+            </div>
+            <div>
+                <label class="text-xs font-semibold text-[#c0c1ff] uppercase">Github URL</label>
+                <input asp-for="GithubUrl" required class="w-full mt-1 bg-[#0b0f10] border border-white/10 rounded-lg px-4 py-3 text-[#e0e3e5]" />
+            </div>
+            <div class="flex gap-3 mt-4">
+                <button type="submit" class="bg-[#c0c1ff] text-[#1000a9] font-bold px-6 py-3 rounded-lg">Kaydet</button>
+                <a asp-controller="ContactInfoManage" asp-action="Index" class="border border-white/10 px-6 py-3 rounded-lg text-[#c7c4d7]">Vazgeç</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

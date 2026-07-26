@@ -1,0 +1,25 @@
+﻿@model PortfolyoWebApp.Data.Entities.Testimonial
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Referans Sil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#101415] text-[#e0e3e5] p-8" style="font-family:sans-serif;">
+    <div class="max-w-xl mx-auto">
+        <h1 class="text-2xl font-bold mb-4 text-red-400">Kaydı Sil</h1>
+        <p class="text-[#c7c4d7] mb-6">"<strong>@Model.FirstName @Model.LastName</strong>" adlı kişinin referansını silmek istediğinden emin misin?</p>
+        <form asp-controller="TestimonialManage" asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="flex gap-3">
+                <button type="submit" class="bg-red-500 text-white font-bold px-6 py-3 rounded-lg">Evet, Sil</button>
+                <a asp-controller="TestimonialManage" asp-action="Index" class="border border-white/10 px-6 py-3 rounded-lg text-[#c7c4d7]">Vazgeç</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

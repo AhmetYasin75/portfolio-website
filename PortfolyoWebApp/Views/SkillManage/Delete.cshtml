@@ -1,0 +1,73 @@
+﻿@model PortfolyoWebApp.Data.Entities.Skill
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr" class="dark scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <title>Yetenek Sil | PortfolyoWebApp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#c0c1ff",
+                      "error": "#ffb4ab",
+                      "on-error": "#690005",
+                      "surface-container": "#1d2022",
+                      "surface-container-low": "#191c1e",
+                      "background": "#101415",
+                      "on-background": "#e0e3e5",
+                      "on-surface-variant": "#c7c4d7",
+                      "outline-variant": "#464554"
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md">
+            <div class="glass-card rounded-2xl p-8 border border-error/30">
+                <div class="flex justify-center mb-6">
+                    <div class="w-16 h-16 rounded-full bg-error/20 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-error" style="font-size: 32px;">warning</span>
+                    </div>
+                </div>
+                <h1 class="text-2xl font-bold text-on-background text-center mb-2">Yetenek Sil</h1>
+                <p class="text-on-surface-variant text-center mb-6">Bu işlem geri alınamaz!</p>
+                <div class="bg-error/5 border border-error/20 rounded-lg p-4 mb-8">
+                    <p class="text-sm text-on-surface-variant mb-2">Silmek istediğiniz yetenek:</p>
+                    <p class="text-on-background font-semibold text-lg">@Model.Name</p>
+                </div>
+                <form asp-controller="SkillManage" asp-action="Delete" method="post" class="flex flex-col gap-4">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="flex items-center justify-center gap-2 w-full px-6 py-3 bg-error text-on-error rounded-lg font-semibold hover:opacity-90 transition duration-300">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">delete</span>
+                        Evet, Sil
+                    </button>
+                    <a href="/SkillManage" class="flex items-center justify-center gap-2 w-full px-6 py-3 border border-outline-variant/30 text-on-background rounded-lg font-semibold hover:bg-surface-container transition duration-300">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+                        Vazgeç
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

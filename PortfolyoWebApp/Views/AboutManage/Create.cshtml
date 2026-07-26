@@ -1,0 +1,132 @@
+﻿@model PortfolyoWebApp.Data.Entities.About
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr" class="dark scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <title>Hakkımda Ekle | PortfolyoWebApp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#c0c1ff",
+                      "primary-container": "#8083ff",
+                      "on-primary": "#1000a9",
+                      "error": "#ffb4ab",
+                      "surface-container": "#1d2022",
+                      "surface-container-low": "#191c1e",
+                      "background": "#101415",
+                      "on-background": "#e0e3e5",
+                      "on-surface-variant": "#c7c4d7",
+                      "outline-variant": "#464554"
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        input:focus, textarea:focus {
+            background-color: rgba(11, 15, 16, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+
+    <div class="min-h-screen flex items-center justify-center p-4 py-8">
+        <div class="w-full max-w-2xl">
+
+            <!-- Header -->
+            <div class="mb-8">
+                <a href="/AboutManage" class="inline-flex items-center gap-2 text-primary hover:text-primary-container transition duration-300 mb-4">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">arrow_back</span>
+                    <span class="font-semibold">Geri Dön</span>
+                </a>
+                <h1 class="text-4xl font-bold text-on-background mb-2">Yeni Hakkımda Ekle</h1>
+                <p class="text-on-surface-variant">Profil bilgilerinizi girin ve kaydedin</p>
+            </div>
+
+            <!-- Form Card -->
+            <div class="glass-card rounded-2xl p-8">
+                <form asp-controller="AboutManage" asp-action="Create" method="post" class="flex flex-col gap-8">
+
+                    <!-- Başlık -->
+                    <div>
+                        <label class="block text-sm font-semibold text-on-background mb-3">
+                            <span class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">title</span>
+                                Başlık
+                            </span>
+                        </label>
+                        <input asp-for="Title" 
+                               required
+                               placeholder="Örn: Merhaba, Ben Ahmet Yasin"
+                               class="w-full bg-surface-container-low border border-outline-variant/20 hover:border-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/30 rounded-lg px-4 py-3 text-on-background transition duration-300" />
+                        <span asp-validation-for="Title" class="text-error text-sm mt-2 block"></span>
+                    </div>
+
+                    <!-- Açıklama -->
+                    <div>
+                        <label class="block text-sm font-semibold text-on-background mb-3">
+                            <span class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">description</span>
+                                Açıklama
+                            </span>
+                        </label>
+                        <textarea asp-for="Description" 
+                                  required 
+                                  rows="6"
+                                  placeholder="Kendinizden detaylı bahsedin..."
+                                  class="w-full bg-surface-container-low border border-outline-variant/20 hover:border-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/30 rounded-lg px-4 py-3 text-on-background transition duration-300 resize-none"></textarea>
+                        <span asp-validation-for="Description" class="text-error text-sm mt-2 block"></span>
+                    </div>
+
+                    <!-- Görsel URL -->
+                    <div>
+                        <label class="block text-sm font-semibold text-on-background mb-3">
+                            <span class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">image</span>
+                                Görsel URL
+                            </span>
+                        </label>
+                        <input asp-for="ImageUrl" 
+                               required 
+                               placeholder="/images/profile.jpg"
+                               class="w-full bg-surface-container-low border border-outline-variant/20 hover:border-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/30 rounded-lg px-4 py-3 text-on-background transition duration-300" />
+                        <span asp-validation-for="ImageUrl" class="text-error text-sm mt-2 block"></span>
+                    </div>
+
+                    <!-- Butonlar -->
+                    <div class="flex gap-4 pt-4 border-t border-outline-variant/20">
+                        <button type="submit" class="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-lg font-semibold hover:opacity-90 transition duration-300">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">save</span>
+                            Kaydet
+                        </button>
+                        <a href="/AboutManage" class="flex-1 flex items-center justify-center gap-2 px-6 py-3 border border-outline-variant/30 text-on-background rounded-lg font-semibold hover:bg-surface-container transition duration-300">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+                            Vazgeç
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

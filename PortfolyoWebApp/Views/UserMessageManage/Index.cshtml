@@ -1,0 +1,86 @@
+﻿@model List<PortfolyoWebApp.Data.Entities.UserMessage>
+@{
+    Layout = "_AdminLayout";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Mesaj Yönetimi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#101415] text-[#e0e3e5] p-8" style="font-family:sans-serif;">
+    <div class="max-w-4xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold">
+                Mesaj Yönetimi
+                @* Okunmamış mesaj sayısını başlığın yanında kırmızı rozet olarak gösteriyoruz *@
+                @if (ViewBag.UnreadCount > 0)
+                {
+                    <span class="text-sm bg-red-500 text-white px-2 py-1 rounded-full ml-2">@ViewBag.UnreadCount okunmadı</span>
+                }
+            </h1>
+        </div>
+
+        @* FİLTRE SEKMELERİ -> her biri Index action'ına farklı bir "filter" query string'i ile gidiyor.
+           ViewBag.ActiveFilter ile şu an hangi sekmedeysek onu vurgulu gösteriyoruz. *@
+        <div class="flex gap-2 mb-6 border-b border-white/10 pb-3">
+            <a asp-controller="UserMessageManage" asp-action="Index" asp-route-filter="all"
+               class="px-4 py-2 rounded-lg text-sm @(ViewBag.ActiveFilter == "all" ? "bg-[#c0c1ff] text-[#1000a9] font-bold" : "text-[#c7c4d7]")">
+                Tümü
+            </a>
+            <a asp-controller="UserMessageManage" asp-action="Index" asp-route-filter="unread"
+               class="px-4 py-2 rounded-lg text-sm @(ViewBag.ActiveFilter == "unread" ? "bg-[#c0c1ff] text-[#1000a9] font-bold" : "text-[#c7c4d7]")">
+                Okunmamış
+            </a>
+            <a asp-controller="UserMessageManage" asp-action="Index" asp-route-filter="read"
+               class="px-4 py-2 rounded-lg text-sm @(ViewBag.ActiveFilter == "read" ? "bg-[#c0c1ff] text-[#1000a9] font-bold" : "text-[#c7c4d7]")">
+                Okunmuş
+            </a>
+        </div>
+
+        <table class="w-full border-collapse">
+            <thead>
+                <tr class="border-b border-white/10 text-left text-sm text-[#c7c4d7]">
+                    <th class="py-2">Durum</th>
+                    <th class="py-2">Gönderen</th>
+                    <th class="py-2">Email</th>
+                    <th class="py-2">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    @* Okunmamış mesajların satırını hafif vurgulu (arka plan farklı) gösteriyoruz,
+                       böylece admin listeye baktığında hangi mesajların yeni olduğunu hemen fark eder *@
+                    <tr class="border-b border-white/5 @(item.IsRead ? "" : "bg-[#c0c1ff]/5")">
+                        <td class="py-3">
+                            @if (item.IsRead)
+                            {
+                                <span class="text-gray-400 text-xs">● Okundu</span>
+                            }
+                            else
+                            {
+                                <span class="text-[#c0c1ff] text-xs font-bold">● Yeni</span>
+                            }
+                        </td>
+                        <td class="py-3">@item.Name</td>
+                        <td class="py-3 text-gray-400">@item.Email</td>
+                        <td class="py-3 flex gap-3">
+                            <a asp-controller="UserMessageManage" asp-action="Details" asp-route-id="@item.Id" class="text-[#c0c1ff] hover:underline">Görüntüle</a>
+                            <a asp-controller="UserMessageManage" asp-action="Delete" asp-route-id="@item.Id" class="text-red-400 hover:underline">Sil</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        @if (!Model.Any())
+        {
+            <p class="text-[#c7c4d7] mt-6">Bu filtrede mesaj yok.</p>
+        }
+
+        <a asp-controller="AdminDashboard" asp-action="Index" class="inline-block mt-8 text-sm text-[#c7c4d7] hover:underline">← Dashboard'a Dön</a>
+    </div>
+</body>
+</html>

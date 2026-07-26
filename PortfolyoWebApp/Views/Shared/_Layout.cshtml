@@ -1,0 +1,21 @@
+﻿<!DOCTYPE html>
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="tr">
+@await Component.InvokeAsync("_DefaultHead")
+<body class="bg-background text-on-background antialiased selection:bg-primary/30 selection:text-primary">
+
+    @await Component.InvokeAsync("_DefaultTopNavbar")
+
+    <!-- Ana İçerik / ViewComponent'lerin Geleceği Yer -->
+    <main class="pt-20">
+        @RenderBody()
+    </main>
+
+    @await Component.InvokeAsync("_DefaultFooter")
+
+    @await Component.InvokeAsync("_DefaultScript")
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

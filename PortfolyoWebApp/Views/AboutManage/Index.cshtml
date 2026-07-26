@@ -1,0 +1,170 @@
+﻿@model List<PortfolyoWebApp.Data.Entities.About>
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr" class="dark scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <title>Hakkımda Yönetimi | PortfolyoWebApp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#c0c1ff",
+                      "primary-container": "#8083ff",
+                      "on-primary": "#1000a9",
+                      "error": "#ffb4ab",
+                      "on-error": "#690005",
+                      "surface-container": "#1d2022",
+                      "surface-container-low": "#191c1e",
+                      "surface-container-high": "#272a2c",
+                      "background": "#101415",
+                      "on-background": "#e0e3e5",
+                      "on-surface": "#e0e3e5",
+                      "on-surface-variant": "#c7c4d7",
+                      "outline-variant": "#464554"
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(192, 193, 255, 0.2);
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(192, 193, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex min-h-screen">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-surface-container border-r border-outline-variant/20 p-6 flex flex-col h-screen sticky top-0 overflow-y-auto custom-scrollbar z-40">
+        <div class="mb-10 pb-8 border-b border-outline-variant/20">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-primary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-on-primary" style="font-size: 22px;">admin_panel_settings</span>
+                </div>
+                <div>
+                    <h2 class="font-bold text-on-background">Ahmet.DEV</h2>
+                    <p class="text-xs text-on-surface-variant">Admin Panel</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="flex flex-col gap-2 flex-grow">
+            <a href="/AdminDashboard" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-on-surface-variant hover:text-on-background hover:bg-surface-container-high transition duration-300">
+                <span class="material-symbols-outlined" style="font-size: 20px;">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="/AboutManage" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm bg-primary/15 text-primary border-l-3 border-primary transition duration-300">
+                <span class="material-symbols-outlined" style="font-size: 20px;">person</span>
+                <span>Hakkımda</span>
+            </a>
+            <a href="/BannerManage" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-on-surface-variant hover:text-on-background hover:bg-surface-container-high transition duration-300">
+                <span class="material-symbols-outlined" style="font-size: 20px;">view_carousel</span>
+                <span>Banner</span>
+            </a>
+            <a href="/AdminDashboard" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-on-surface-variant hover:text-on-background hover:bg-surface-container-high transition duration-300 mt-auto border border-outline-variant/30 hover:border-primary hover:bg-primary/5">
+                <span class="material-symbols-outlined" style="font-size: 20px;">home</span>
+                <span>Panele Dön</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-8 overflow-y-auto custom-scrollbar">
+
+        <!-- Header -->
+        <div class="mb-10">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-4xl font-bold text-on-background mb-2">Hakkımda Yönetimi</h1>
+                    <p class="text-on-surface-variant">Profil bilgilerinizi yönetin ve düzenleyin</p>
+                </div>
+                <a asp-controller="AboutManage" asp-action="Create" class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-lg font-semibold hover:opacity-90 transition duration-300">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">add</span>
+                    Yeni Ekle
+                </a>
+            </div>
+        </div>
+
+        <!-- Content Card -->
+        <div class="glass-card rounded-2xl overflow-hidden">
+            @if (Model.Any())
+            {
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="bg-surface-container-high/40 border-b border-outline-variant/20">
+                                <th class="px-6 py-4 text-xs font-semibold text-on-surface-variant uppercase tracking-wider">ID</th>
+                                <th class="px-6 py-4 text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Başlık</th>
+                                <th class="px-6 py-4 text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Açıklama</th>
+                                <th class="px-6 py-4 text-xs font-semibold text-on-surface-variant uppercase tracking-wider text-right">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="border-b border-outline-variant/10 hover:bg-primary/5 transition duration-300">
+                                    <td class="px-6 py-4 text-sm text-on-surface-variant font-mono">@item.Id</td>
+                                    <td class="px-6 py-4 text-sm font-semibold text-on-background">@item.Title</td>
+                                    <td class="px-6 py-4 text-sm text-on-surface-variant truncate">@item.Description?.Substring(0, Math.Min(50, item.Description?.Length ?? 0))...</td>
+                                    <td class="px-6 py-4 text-right flex items-center justify-end gap-2">
+                                        <a asp-controller="AboutManage" asp-action="Edit" asp-route-id="@item.Id" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-primary hover:bg-primary/10 transition duration-300">
+                                            <span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+                                            Düzenle
+                                        </a>
+                                        <a asp-controller="AboutManage" asp-action="Delete" asp-route-id="@item.Id" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-error hover:bg-error/10 transition duration-300">
+                                            <span class="material-symbols-outlined" style="font-size: 18px;">delete</span>
+                                            Sil
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="px-6 py-16 text-center">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+                        <span class="material-symbols-outlined text-primary" style="font-size: 32px;">folder_open</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-on-background mb-2">Kayıt Bulunamadı</h3>
+                    <p class="text-on-surface-variant mb-6">Henüz hiçbir kayıt eklenmemiş. Başlamak için "Yeni Ekle" butonunu kullanın.</p>
+                    <a asp-controller="AboutManage" asp-action="Create" class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-on-primary rounded-lg font-semibold hover:opacity-90 transition duration-300">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">add</span>
+                        İlk Kaydı Ekle
+                    </a>
+                </div>
+            }
+        </div>
+
+    </main>
+
+</body>
+</html>

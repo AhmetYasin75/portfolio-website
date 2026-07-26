@@ -1,0 +1,25 @@
+﻿@model List<PortfolyoWebApp.Data.Entities.Education>
+
+@if (Model != null && Model.Any())
+{
+    <div>
+        <h3 class="font-body-lg text-body-lg font-semibold text-on-background mb-stack-md flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">school</span>
+            Eğitim Bilgilerim
+        </h3>
+        <div class="relative border-l border-outline-variant/30 pl-6 ml-3 space-y-stack-lg">
+            @foreach (var edu in Model)
+            {
+                <div class="relative">
+                    <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-primary ring-4 ring-background"></span>
+                    <h4 class="font-body-lg text-body-lg text-on-background font-semibold">@edu.SchoolName</h4>
+                    <p class="font-label-sm text-label-sm text-primary mb-2">
+                        @edu.Department | @edu.StartYear - @(edu.GraduationYear ?? "Devam Ediyor")
+                    </p>
+                    <p class="font-body-md text-body-md text-on-surface-variant">@edu.Description</p>
+                    <p class="font-body-md text-body-md text-on-surface-variant mt-1">Not Ortalaması: @edu.GPA</p>
+                </div>
+            }
+        </div>
+    </div>
+}

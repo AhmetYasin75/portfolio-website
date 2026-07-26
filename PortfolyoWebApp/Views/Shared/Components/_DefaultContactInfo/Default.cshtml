@@ -1,0 +1,46 @@
+﻿@model PortfolyoWebApp.Data.Entities.ContactInfo
+
+@if (Model != null)
+{
+    <div>
+        <h2 class="font-headline-md text-headline-md text-on-background mb-4">İletişime Geçelim</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg max-w-md">Yeni projeler için müsaitim, benimle iletişime geçmekten çekinmeyin.</p>
+
+        <div class="space-y-6">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined">mail</span>
+                </div>
+                <div>
+                    <h4 class="font-label-sm text-label-sm text-on-surface-variant">Email</h4>
+                    <p class="font-body-md text-body-md text-on-background">@Model.Email</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined">location_on</span>
+                </div>
+                <div>
+                    <h4 class="font-label-sm text-label-sm text-on-surface-variant">Adres</h4>
+                    <p class="font-body-md text-body-md text-on-background">@Model.Address</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined">link</span>
+                </div>
+                <div>
+                    <h4 class="font-label-sm text-label-sm text-on-surface-variant">Sosyal Profiller</h4>
+                    <div class="flex gap-4 mt-1">
+                        <a href="@Model.LinkedinUrl" class="font-body-md text-body-md text-on-background hover:text-primary transition-colors">LinkedIn</a>
+                        <a href="@Model.GithubUrl" class="font-body-md text-body-md text-on-background hover:text-primary transition-colors">Github</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <p class="font-body-md text-body-md text-on-surface-variant text-center py-stack-lg">İletişim bilgisi henüz eklenmemiş.</p>
+}

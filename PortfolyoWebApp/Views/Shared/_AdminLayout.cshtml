@@ -1,0 +1,17 @@
+﻿@* 
+   _AdminLayout -> Tüm admin panel sayfalarının ortak iskeleti.
+   Head ve Sidebar artık ayrı ViewComponent'lar üzerinden geliyor.
+*@
+<!DOCTYPE html>
+<html lang="tr">
+@await Component.InvokeAsync("_AdminLayoutHead")
+<body class="bg-[#101415] text-[#e0e3e5] flex min-h-screen">
+
+    @await Component.InvokeAsync("_AdminLayoutSidebar")
+
+    <main class="ml-64 flex-1 p-8">
+        @RenderBody()
+    </main>
+
+</body>
+</html>

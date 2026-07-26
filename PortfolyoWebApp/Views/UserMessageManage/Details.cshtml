@@ -1,0 +1,33 @@
+﻿@model PortfolyoWebApp.Data.Entities.UserMessage
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Mesaj Detayı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#101415] text-[#e0e3e5] p-8" style="font-family:sans-serif;">
+    <div class="max-w-2xl mx-auto">
+        <h1 class="text-2xl font-bold mb-6">Mesaj Detayı</h1>
+        <div class="bg-white/5 border border-white/10 rounded-xl p-6 flex flex-col gap-4">
+            <div>
+                <label class="text-xs font-semibold text-[#c0c1ff] uppercase">Gönderen</label>
+                <p class="mt-1">@Model.Name</p>
+            </div>
+            <div>
+                <label class="text-xs font-semibold text-[#c0c1ff] uppercase">Email</label>
+                @* mailto: linki -> admin buraya tıklayınca direkt kendi mail programından cevap yazabilsin *@
+                <p class="mt-1"><a href="mailto:@Model.Email" class="text-[#c0c1ff] hover:underline">@Model.Email</a></p>
+            </div>
+            <div>
+                <label class="text-xs font-semibold text-[#c0c1ff] uppercase">Mesaj</label>
+                <p class="mt-1 text-gray-300 whitespace-pre-line">@Model.MessageBody</p>
+            </div>
+        </div>
+        <a asp-controller="UserMessageManage" asp-action="Index" class="inline-block mt-6 text-sm text-[#c7c4d7] hover:underline">← Mesaj Listesine Dön</a>
+    </div>
+</body>
+</html>
